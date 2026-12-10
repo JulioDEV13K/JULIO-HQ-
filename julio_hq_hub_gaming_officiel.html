@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JULIO HQ — Univers Gaming Officiel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts : Space Grotesk & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#07080f',
+                        surface: '#0f111c',
+                        ytRed: '#ff2a55',
+                        ttCyan: '#00f2fe',
+                        ttPink: '#fe2c55',
+                    },
+                    animation: {
+                        'orb-slow': 'orbFloat 12s ease-in-out infinite',
+                        'orb-reverse': 'orbFloatReverse 15s ease-in-out infinite',
+                        'page-enter': 'pageFadeSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        orbFloat: {
+                            '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+                            '50%': { transform: 'translate(30px, -25px) scale(1.08)' },
+                        },
+                        orbFloatReverse: {
+                            '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+                            '50%': { transform: 'translate(-25px, 20px) scale(1.05)' },
+                        },
+                        pageFadeSlide: {
+                            '0%': { opacity: '0', transform: 'translateY(14px) scale(0.99)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #07080f;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Grille Cyber-Esport subtile */
+        .cyber-grid {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+        }
+
+        /* Cartes Glassmorphism Premium */
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(20, 23, 38, 0.72) 0%, rgba(12, 14, 24, 0.85) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+        }
+
+        .glass-card-interactive {
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card-interactive:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 242, 254, 0.35);
+            box-shadow: 0 15px 35px -10px rgba(0, 242, 254, 0.15), 0 0 20px -5px rgba(255, 42, 85, 0.15);
+        }
+
+        /* Dégradé Signature Julio (YouTube Red <-> TikTok Cyan) */
+        .text-julio-gradient {
+            background: linear-gradient(135deg, #ff2a55 0%, #ff6b8b 45%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-julio-gradient {
+            background: linear-gradient(135deg, #ff2a55 0%, #fe2c55 50%, #00f2fe 100%);
+        }
+
+        /* Onglet actif */
+        .nav-tab {
+            position: relative;
+            transition: all 0.25s ease;
+        }
+        .nav-tab.active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+        }
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #ff2a55, #00f2fe);
+            box-shadow: 0 0 10px #00f2fe;
+        }
+
+        /* Gestion des pages SPA */
+        .spa-page {
+            display: none;
+        }
+        .spa-page.active {
+            display: block;
+            animation: pageFadeSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Scrollbar fine */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07080f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e2235;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff2a55;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-ytRed selection:text-white">
+
+    <!-- Arrière-plan immersif fixe -->
+    <div class="fixed inset-0 cyber-grid pointer-events-none -z-20"></div>
+    <div class="fixed -top-32 -left-32 w-[500px] h-[500px] bg-ytRed/15 rounded-full blur-[140px] pointer-events-none -z-10 animate-orb-slow"></div>
+    <div class="fixed -bottom-40 -right-32 w-[550px] h-[550px] bg-ttCyan/12 rounded-full blur-[150px] pointer-events-none -z-10 animate-orb-reverse"></div>
+
+    <!-- Conteneur Notifications Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- ========================================================== -->
+    <!-- BARRE DE NAVIGATION PRINCIPALE (CHANGEMENT DE PAGES)       -->
+    <!-- ========================================================== -->
+    <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/80 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Identité Visuelle JULIO HQ -->
+                <button onclick="switchPage('accueil')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+                    <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-ytRed via-ttPink to-ttCyan p-[1.5px] shadow-lg shadow-ytRed/20 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-obsidian rounded-[14px] flex items-center justify-center">
+                            <i data-lucide="zap" class="w-5 h-5 text-white fill-ytRed"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">
+                                JULIO <span class="text-julio-gradient">HQ</span>
+                            </span>
+                            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-white/[0.06] text-ttCyan border border-ttCyan/25">
+                                <span class="w-1.5 h-1.5 rounded-full bg-ttCyan animate-pulse"></span> OFFICIEL
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 font-medium">Gaming • YouTube & TikTok</p>
+                    </div>
+                </button>
+
+                <!-- Navigation Onglets Desktop -->
+                <nav class="hidden md:flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                    <button onclick="switchPage('accueil')" data-tab="accueil" class="nav-tab active px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-white flex items-center gap-2">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        <span>Accueil</span>
+                    </button>
+                    <button onclick="switchPage('planning')" data-tab="planning" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-white flex items-center gap-2">
+                        <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                        <span>Planning</span>
+                        <span id="nav-planning-badge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-ytRed text-white">0</span>
+                    </button>
+                    <button onclick="switchPage('idees')" data-tab="idees" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-white flex items-center gap-2">
+                        <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                        <span>Boîte à Idées</span>
+                        <span id="nav-ideas-badge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-ttCyan text-obsidian">0</span>
+                    </button>
+                    <button onclick="switchPage('reseaux')" data-tab="reseaux" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-white flex items-center gap-2">
+                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                        <span>Réseaux</span>
+                    </button>
+                </nav>
+
+                <!-- Raccourcis Rapides Header -->
+                <div class="hidden sm:flex items-center gap-2.5">
+                    <a id="top-yt-btn" href="https://www.youtube.com/@Julio_levrai" target="_blank" rel="noopener noreferrer" 
+                       class="p-2.5 rounded-xl bg-white/[0.05] hover:bg-[#FF0000]/20 border border-white/10 hover:border-[#FF0000]/40 transition-all" title="YouTube de Julio">
+                        <!-- Vrai logo officiel YouTube -->
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/>
+                            <path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFFFFF"/>
+                        </svg>
+                    </a>
+                    <a id="top-tt-btn" href="https://www.tiktok.com/@juliodu_13?lang=fr" target="_blank" rel="noopener noreferrer" 
+                       class="p-2.5 rounded-xl bg-ttCyan/15 hover:bg-ttCyan text-ttCyan hover:text-obsidian border border-ttCyan/30 transition-all" title="TikTok de Julio">
+                        <!-- Icône TikTok SVG -->
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Barre d'onglets Mobile (toujours visible sur petit écran) -->
+            <nav class="md:hidden grid grid-cols-4 gap-1 pb-3 pt-1">
+                <button onclick="switchPage('accueil')" data-tab="accueil" class="nav-tab active py-2 px-1 rounded-xl text-xs font-bold text-slate-400 flex flex-col items-center gap-1">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span>Accueil</span>
+                </button>
+                <button onclick="switchPage('planning')" data-tab="planning" class="nav-tab py-2 px-1 rounded-xl text-xs font-bold text-slate-400 flex flex-col items-center gap-1">
+                    <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                    <span>Planning</span>
+                </button>
+                <button onclick="switchPage('idees')" data-tab="idees" class="nav-tab py-2 px-1 rounded-xl text-xs font-bold text-slate-400 flex flex-col items-center gap-1">
+                    <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                    <span>Idées</span>
+                </button>
+                <button onclick="switchPage('reseaux')" data-tab="reseaux" class="nav-tab py-2 px-1 rounded-xl text-xs font-bold text-slate-400 flex flex-col items-center gap-1">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span>Réseaux</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================================== -->
+    <!-- CONTENEUR DES PAGES (SPA)                                  -->
+    <!-- ========================================================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- ====================================================== -->
+        <!-- PAGE 1 : ACCUEIL & COMPTE À REBOURS                    -->
+        <!-- ====================================================== -->
+        <section id="page-accueil" class="spa-page active space-y-10">
+            
+            <!-- Bannière Principale -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-72 h-72 bg-gradient-to-bl from-ytRed/20 via-ttCyan/10 to-transparent rounded-bl-full pointer-events-none"></div>
+                
+                <div class="max-w-3xl space-y-6 relative z-10">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-bold tracking-wider uppercase text-ttCyan">
+                        <i data-lucide="gamepad-2" class="w-4 h-4 text-ytRed"></i>
+                        <span>Bienvenue sur le QG de Julio</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
+                        Le retour commence ici. <br>
+                        <span class="text-julio-gradient">Prêt pour la suite ?</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Retrouve ici toutes les infos officielles sur mes prochaines sorties YouTube et TikTok, consulte mon planning dès qu'il est annoncé et propose tes meilleurs concepts de vidéos.
+                    </p>
+
+                    <!-- Navigation rapide vers les autres pages -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <button onclick="switchPage('idees')" 
+                                class="px-6 py-3.5 rounded-2xl bg-julio-gradient text-white font-extrabold text-sm shadow-lg shadow-ytRed/25 hover:opacity-95 hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Proposer une idée de vidéo</span>
+                        </button>
+                        <button onclick="switchPage('reseaux')" 
+                                class="px-6 py-3.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white font-bold text-sm transition-all flex items-center gap-2">
+                            <span>Suivre Julio</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-ttCyan"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Compte à Rebours (État Vierge ou Actif) -->
+            <div id="countdown-wrapper">
+                <!-- Injecté dynamiquement selon qu'un événement est programmé ou non -->
+            </div>
+
+            <!-- Cartes Aperçu Rapide des Sections -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div onclick="switchPage('planning')" class="cursor-pointer glass-panel glass-card-interactive rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-ytRed/15 border border-ytRed/30 flex items-center justify-center text-ytRed mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-1">Planning Officiel</h3>
+                        <p class="text-sm text-slate-400">Découvre les jours et heures des prochaines sorties.</p>
+                    </div>
+                    <div class="mt-5 flex items-center gap-1.5 text-xs font-bold text-ytRed">
+                        <span>Ouvrir la page Planning</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <div onclick="switchPage('idees')" class="cursor-pointer glass-panel glass-card-interactive rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-ttCyan/15 border border-ttCyan/30 flex items-center justify-center text-ttCyan mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="flame" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-1">Boîte à Idées Anonyme</h3>
+                        <p class="text-sm text-slate-400">Lance tes concepts sans inscription et vote pour les meilleurs.</p>
+                    </div>
+                    <div class="mt-5 flex items-center gap-1.5 text-xs font-bold text-ttCyan">
+                        <span>Ouvrir la Boîte à Idées</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <div onclick="switchPage('reseaux')" class="cursor-pointer glass-panel glass-card-interactive rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="tv" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-1">YouTube & TikTok</h3>
+                        <p class="text-sm text-slate-400">Accède directement aux chaînes officielles de Julio.</p>
+                    </div>
+                    <div class="mt-5 flex items-center gap-1.5 text-xs font-bold text-purple-400">
+                        <span>Voir mes réseaux</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- PAGE 2 : PLANNING (VIERGE PAR DÉFAUT)                  -->
+        <!-- ====================================================== -->
+        <section id="page-planning" class="spa-page space-y-8">
+            <div class="border-b border-white/[0.08] pb-6">
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-ytRed mb-2">
+                    <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                    <span>Calendrier Gaming</span>
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+                    Planning des sorties
+                </h1>
+                <p class="text-slate-400 text-sm sm:text-base mt-1">
+                    Les prochaines vidéos YouTube et TikTok annoncées par Julio apparaîtront ici.
+                </p>
+            </div>
+
+            <!-- Conteneur dynamique du Planning -->
+            <div id="planning-content">
+                <!-- Injecté par JS : soit l'état vierge élégant, soit les cartes ajoutées par Julio -->
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- PAGE 3 : BOÎTE À IDÉES ANONYME (VIERGE PAR DÉFAUT)     -->
+        <!-- ====================================================== -->
+        <section id="page-idees" class="spa-page space-y-8">
+            <div class="border-b border-white/[0.08] pb-6">
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-ttCyan mb-2">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>100% Anonyme • Sans Pseudo</span>
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+                    Boîte à Idées de la Commu
+                </h1>
+                <p class="text-slate-400 text-sm sm:text-base mt-1 max-w-2xl">
+                    Une idée de vidéo YouTube, de TikTok ou un défi gaming ? Écris-la directement ci-dessous sans même avoir besoin de mettre un pseudo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Formulaire Anonyme (5 colonnes) -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-7">
+                    <h2 class="font-display text-xl font-bold text-white mb-5 flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-ttCyan/15 text-ttCyan flex items-center justify-center">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </span>
+                        <span>Proposer un concept</span>
+                    </h2>
+
+                    <form id="idea-form" class="space-y-4">
+                        <div>
+                            <label for="idea-platform" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                                Format suggéré
+                            </label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="idea-cat" value="Vidéo YouTube" class="peer sr-only" checked>
+                                    <div class="py-2.5 px-2 rounded-xl bg-obsidian border border-white/10 text-center text-xs font-bold text-slate-400 peer-checked:border-ytRed peer-checked:bg-ytRed/15 peer-checked:text-white transition-all">
+                                        YouTube
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="idea-cat" value="TikTok" class="peer sr-only">
+                                    <div class="py-2.5 px-2 rounded-xl bg-obsidian border border-white/10 text-center text-xs font-bold text-slate-400 peer-checked:border-ttCyan peer-checked:bg-ttCyan/15 peer-checked:text-white transition-all">
+                                        TikTok
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="idea-cat" value="Défi Gaming" class="peer sr-only">
+                                    <div class="py-2.5 px-2 rounded-xl bg-obsidian border border-white/10 text-center text-xs font-bold text-slate-400 peer-checked:border-purple-400 peer-checked:bg-purple-500/15 peer-checked:text-white transition-all">
+                                        Défi
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="idea-text" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                                Ton idée (publication anonyme) *
+                            </label>
+                            <textarea id="idea-text" rows="4" required maxlength="240"
+                                      placeholder="Écris ton idée de vidéo, de jeu ou de défi pour Julio..."
+                                      class="w-full px-4 py-3.5 rounded-2xl bg-obsidian/90 border border-white/10 text-white placeholder-slate-600 focus:outline-none focus:border-ttCyan transition-colors text-sm resize-none"></textarea>
+                            <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1.5">
+                                <span class="flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i> Aucun pseudo requis</span>
+                                <span><span id="char-count">0</span>/240</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" 
+                                class="w-full py-3.5 px-5 rounded-2xl bg-julio-gradient text-white font-extrabold text-sm shadow-lg shadow-ytRed/20 hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Publier l'idée anonymement</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Liste des idées proposées (7 colonnes) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-sm font-bold text-white">
+                            Idées de la communauté (<span id="ideas-count">0</span>)
+                        </span>
+                        <span class="text-xs text-slate-500">Classement par votes</span>
+                    </div>
+
+                    <div id="ideas-list">
+                        <!-- Injecté dynamiquement : état vide élégant par défaut -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- PAGE 4 : RÉSEAUX (UNIQUEMENT YOUTUBE & TIKTOK)         -->
+        <!-- ====================================================== -->
+        <section id="page-reseaux" class="spa-page space-y-10">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-bold uppercase tracking-widest text-ttCyan">
+                    <i data-lucide="radio" class="w-4 h-4 text-ytRed"></i>
+                    <span>Chaînes Officielles</span>
+                </div>
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-white">
+                    Retrouve <span class="text-julio-gradient">Julio</span> en vidéo
+                </h1>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Je suis actif exclusivement sur YouTube et TikTok. Abonne-toi sur les deux plateformes pour ne rien manquer du retour !
+                </p>
+            </div>
+
+            <!-- Grille 2 Grandes Cartes Signature (YouTube & TikTok uniquement) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+                
+                <!-- CARTE YOUTUBE -->
+                <a id="card-yt-link" href="https://www.youtube.com/@Julio_levrai" target="_blank" rel="noopener noreferrer"
+                   class="glass-panel rounded-3xl p-8 border border-[#FF0000]/30 hover:border-[#FF0000] transition-all duration-300 group relative overflow-hidden flex flex-col justify-between min-h-[290px] hover:-translate-y-1.5 shadow-2xl shadow-[#FF0000]/10">
+                    <div class="absolute -right-10 -top-10 w-44 h-44 bg-[#FF0000]/20 rounded-full blur-2xl group-hover:bg-[#FF0000]/30 transition-colors"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center shadow-lg shadow-[#FF0000]/25 group-hover:scale-105 transition-transform">
+                                <!-- Vrai logo officiel YouTube -->
+                                <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none">
+                                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z" fill="#FF0000"/>
+                                    <path d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-[#FF0000]/15 border border-[#FF0000]/30 text-[#FF0000] text-xs font-extrabold uppercase tracking-wider">
+                                Chaîne Principale
+                            </span>
+                        </div>
+
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                            Julio sur YouTube
+                        </h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Vidéos gaming complètes, concepts inédits, défis et gros épisodes. Active la cloche pour être là dès la première seconde !
+                        </p>
+                    </div>
+
+                    <div class="relative z-10 mt-8 pt-5 border-t border-white/10 flex items-center justify-between">
+                        <span id="yt-handle-display" class="text-xs font-bold text-slate-400">@Julio_levrai</span>
+                        <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF0000] text-white font-extrabold text-xs sm:text-sm group-hover:bg-red-600 transition-colors">
+                            <span>S'abonner</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- CARTE TIKTOK -->
+                <a id="card-tt-link" href="https://www.tiktok.com/@juliodu_13?lang=fr" target="_blank" rel="noopener noreferrer"
+                   class="glass-panel rounded-3xl p-8 border border-ttCyan/30 hover:border-ttCyan transition-all duration-300 group relative overflow-hidden flex flex-col justify-between min-h-[290px] hover:-translate-y-1.5 shadow-2xl shadow-ttCyan/10">
+                    <div class="absolute -right-10 -top-10 w-44 h-44 bg-ttCyan/20 rounded-full blur-2xl group-hover:bg-ttCyan/30 transition-colors"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-ttCyan to-ttPink p-[2px] shadow-lg shadow-ttCyan/30 group-hover:scale-105 transition-transform">
+                                <div class="w-full h-full bg-obsidian rounded-[14px] flex items-center justify-center text-white">
+                                    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-ttCyan/15 border border-ttCyan/30 text-ttCyan text-xs font-extrabold uppercase tracking-wider">
+                                Clips & Shorts
+                            </span>
+                        </div>
+
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                            Julio sur TikTok
+                        </h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Les meilleurs moments gaming, actions improbables, extraits exclusifs et annonces rapides entre deux vidéos YouTube.
+                        </p>
+                    </div>
+
+                    <div class="relative z-10 mt-8 pt-5 border-t border-white/10 flex items-center justify-between">
+                        <span id="tt-handle-display" class="text-xs font-bold text-slate-400">@juliodu_13</span>
+                        <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ttCyan text-obsidian font-extrabold text-xs sm:text-sm group-hover:bg-cyan-300 transition-colors">
+                            <span>Suivre sur TikTok</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- FOOTER & ACCÈS ESPACE CRÉATEUR JULIO                       -->
+    <!-- ========================================================== -->
+    <footer class="border-t border-white/[0.07] bg-black/40 py-8 px-4 sm:px-6 mt-auto">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2">
+                    <span class="font-display font-bold text-slate-300">JULIO HQ</span>
+                    <span>• © <span id="current-year">2026</span> — Univers Gaming Officiel.</span>
+                </div>
+                <div class="flex items-center gap-2.5 pl-2 border-l border-white/10">
+                    <a id="footer-yt-btn" href="https://www.youtube.com/@Julio_levrai" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">YouTube</a>
+                    <span>•</span>
+                    <a id="footer-tt-btn" href="https://www.tiktok.com/@juliodu_13?lang=fr" target="_blank" rel="noopener noreferrer" class="hover:text-ttCyan transition-colors">TikTok</a>
+                </div>
+            </div>
+
+            <button onclick="openCreatorModal('countdown')" 
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 hover:text-ttCyan border border-white/10 font-semibold transition-all">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-ytRed"></i>
+                <span>Espace Julio (Gérer le site sans code)</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ========================================================== -->
+    <!-- MODAL ESPACE CRÉATEUR JULIO (100% NO-CODE)                 -->
+    <!-- ========================================================== -->
+    <div id="creator-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="glass-panel bg-surface border border-white/15 rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            
+            <!-- Header Modal -->
+            <div class="p-6 border-b border-white/10 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-julio-gradient flex items-center justify-center text-white">
+                        <i data-lucide="crown" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-extrabold text-white">Espace Créateur — Julio</h3>
+                        <p class="text-xs text-slate-400">Modifie ton site en un clic, sans aucune ligne de code</p>
+                    </div>
+                </div>
+                <button onclick="closeCreatorModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Onglets internes du panneau Créateur -->
+            <div class="px-6 pt-4 border-b border-white/10 flex gap-2 shrink-0 overflow-x-auto">
+                <button onclick="switchAdminTab('countdown')" data-admin-tab="countdown" class="admin-tab-btn px-4 py-2 rounded-t-xl text-xs font-bold bg-white/10 text-white border-b-2 border-ytRed">
+                    ⏱️ Compte à rebours
+                </button>
+                <button onclick="switchAdminTab('planning')" data-admin-tab="planning" class="admin-tab-btn px-4 py-2 rounded-t-xl text-xs font-bold text-slate-400 hover:text-white">
+                    📅 Planning
+                </button>
+                <button onclick="switchAdminTab('links')" data-admin-tab="links" class="admin-tab-btn px-4 py-2 rounded-t-xl text-xs font-bold text-slate-400 hover:text-white">
+                    🔗 Liens YT / TikTok
+                </button>
+            </div>
+
+            <!-- Contenu Scrollable du Modal -->
+            <div class="p-6 overflow-y-auto space-y-6">
+                
+                <!-- ADMIN ONGLET 1 : COMPTE À REBOURS -->
+                <div id="admin-panel-countdown" class="admin-panel space-y-4">
+                    <p class="text-xs text-slate-400">
+                        Tant que tu ne programmes rien, l'accueil affiche proprement qu'aucun événement n'est prévu. Dès que tu as une date, active-la ici !
+                    </p>
+                    <form id="admin-countdown-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Titre de la vidéo ou de l'événement</label>
+                            <input type="text" id="admin-cd-title" placeholder="Ex: Ma vidéo de retour sur YouTube !" required
+                                   class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-ytRed">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Plateforme</label>
+                                <select id="admin-cd-platform" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-ytRed">
+                                    <option value="YouTube">YouTube</option>
+                                    <option value="TikTok">TikTok</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Date & Heure de sortie</label>
+                                <input type="datetime-local" id="admin-cd-date" required
+                                       class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-ytRed">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                            <button type="button" onclick="clearCountdownEvent()" 
+                                    class="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-bold transition-colors">
+                                Effacer (remettre à zéro)
+                            </button>
+                            <button type="submit" 
+                                    class="px-5 py-2.5 rounded-xl bg-ytRed hover:bg-red-500 text-white text-xs font-extrabold shadow-lg shadow-ytRed/25 transition-all">
+                                Activer le compte à rebours
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ADMIN ONGLET 2 : PLANNING -->
+                <div id="admin-panel-planning" class="admin-panel hidden space-y-5">
+                    <form id="admin-planning-form" class="space-y-3 bg-obsidian/60 p-4 rounded-2xl border border-white/10">
+                        <div class="text-xs font-bold text-ttCyan uppercase">Ajouter une sortie au planning</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="admin-plan-day" placeholder="Jour & Heure (ex: Samedi • 18h)" required
+                                   class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-ttCyan">
+                            <select id="admin-plan-platform" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-ttCyan">
+                                <option value="YouTube">Vidéo YouTube</option>
+                                <option value="TikTok">TikTok</option>
+                            </select>
+                        </div>
+                        <input type="text" id="admin-plan-title" placeholder="Titre ou thème de la vidéo" required
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-ttCyan">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-ttCyan text-obsidian font-extrabold text-xs hover:bg-cyan-300 transition-colors">
+                            + Ajouter au planning
+                        </button>
+                    </form>
+
+                    <div>
+                        <div class="text-xs font-bold text-slate-400 uppercase mb-2">Sorties actuellement affichées</div>
+                        <div id="admin-planning-list" class="space-y-2">
+                            <!-- Liste gérée par JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADMIN ONGLET 3 : LIENS YOUTUBE & TIKTOK -->
+                <div id="admin-panel-links" class="admin-panel hidden space-y-4">
+                    <form id="admin-links-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Lien de ta chaîne YouTube</label>
+                            <input type="url" id="admin-yt-url" placeholder="https://youtube.com/@TonCompte" required
+                                   class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-ytRed">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5">Lien de ton compte TikTok</label>
+                            <input type="url" id="admin-tt-url" placeholder="https://tiktok.com/@TonCompte" required
+                                   class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-white text-sm focus:outline-none focus:border-ttCyan">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-julio-gradient text-white font-extrabold text-xs shadow-lg">
+                            Enregistrer mes liens officiels
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- LOGIQUE JAVASCRIPT SPA & GESTION DYNAMIQUE                 -->
+    <!-- ========================================================== -->
+    <script>
+        lucide.createIcons();
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // ----------------------------------------------------------
+        // 1. ÉTAT INITIAL VIERGE (AUCUN CONTENU PRÉ-REMPLI)
+        // ----------------------------------------------------------
+        const defaultState = {
+            countdownEvent: null, // null = aucun événement prévu à l'avance
+            planningItems: [
+                {
+                    day: 'En cours de construction',
+                    platform: 'YouTube',
+                    title: "Vidéo Fortnite : Je teste les maps Fortnite putaclic pour gagner le maximum d'XP !!"
+                }
+            ],
+            ideas: [],            // [] = boîte à idées vide au départ
+            links: {
+                youtube: 'https://www.youtube.com/@Julio_levrai',
+                tiktok: 'https://www.tiktok.com/@juliodu_13?lang=fr'
+            }
+        };
+
+        let savedState = JSON.parse(localStorage.getItem('julio_hq_state'));
+        // Migrer les anciens liens génériques vers les vrais liens officiels de Julio si nécessaire
+        if (savedState) {
+            if (savedState.links) {
+                if (savedState.links.youtube === 'https://youtube.com') {
+                    savedState.links.youtube = 'https://www.youtube.com/@Julio_levrai';
+                }
+                if (savedState.links.tiktok === 'https://tiktok.com') {
+                    savedState.links.tiktok = 'https://www.tiktok.com/@juliodu_13?lang=fr';
+                }
+            }
+            if (!savedState.planningItems || savedState.planningItems.length === 0) {
+                savedState.planningItems = defaultState.planningItems;
+            }
+        }
+        let appState = savedState || defaultState;
+
+        function saveState() {
+            localStorage.setItem('julio_hq_state', JSON.stringify(appState));
+            updateBadges();
+        }
+
+        // ----------------------------------------------------------
+        // 2. SYSTÈME DE NOTIFICATIONS TOAST
+        // ----------------------------------------------------------
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderColor = type === 'success' ? 'border-emerald-500/40' : type === 'error' ? 'border-ytRed/40' : 'border-ttCyan/40';
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl bg-surface/95 backdrop-blur-xl border ${borderColor} text-white text-xs font-bold shadow-2xl flex items-center gap-2.5 animate-page-enter`;
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : type === 'error' ? 'bg-ytRed' : 'bg-ttCyan'}"></span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3000);
+        }
+
+        // ----------------------------------------------------------
+        // 3. NAVIGATION MULTI-PAGES (SPA)
+        // ----------------------------------------------------------
+        function switchPage(pageId) {
+            document.querySelectorAll('.spa-page').forEach(page => page.classList.remove('active'));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                if (tab.dataset.tab === pageId) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ----------------------------------------------------------
+        // 4. COMPTE À REBOURS (ACCUEIL)
+        // ----------------------------------------------------------
+        let countdownInterval = null;
+
+        function renderCountdown() {
+            const wrapper = document.getElementById('countdown-wrapper');
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            if (!appState.countdownEvent) {
+                wrapper.innerHTML = `
+                    <div class="glass-panel rounded-3xl p-8 text-center border border-white/[0.07]">
+                        <div class="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="font-display text-xl font-bold text-white mb-1">Prochaine sortie en préparation</h2>
+                        <p class="text-sm text-slate-400 max-w-md mx-auto">
+                            Aucune date précise n'est encore annoncée. Active la cloche sur YouTube et TikTok pour ne pas manquer le lancement !
+                        </p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const ev = appState.countdownEvent;
+            const isYT = ev.platform === 'YouTube';
+
+            wrapper.innerHTML = `
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 border ${isYT ? 'border-ytRed/30' : 'border-ttCyan/30'} relative overflow-hidden">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="space-y-2">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${isYT ? 'bg-[#FF0000]/15 text-[#FF0000]' : 'bg-ttCyan/15 text-ttCyan'}">
+                                <span class="w-2 h-2 rounded-full ${isYT ? 'bg-[#FF0000]' : 'bg-ttCyan'} animate-ping"></span>
+                                <span>Compte à rebours • ${ev.platform}</span>
+                            </div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">${escapeHTML(ev.title)}</h2>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 text-center shrink-0">
+                            <div class="px-3 sm:px-4 py-3 rounded-2xl bg-obsidian/90 border border-white/10">
+                                <div id="cd-days" class="font-display text-2xl sm:text-3xl font-extrabold text-white">00</div>
+                                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Jours</div>
+                            </div>
+                            <div class="px-3 sm:px-4 py-3 rounded-2xl bg-obsidian/90 border border-white/10">
+                                <div id="cd-hours" class="font-display text-2xl sm:text-3xl font-extrabold text-white">00</div>
+                                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Heures</div>
+                            </div>
+                            <div class="px-3 sm:px-4 py-3 rounded-2xl bg-obsidian/90 border border-white/10">
+                                <div id="cd-mins" class="font-display text-2xl sm:text-3xl font-extrabold text-white">00</div>
+                                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Min</div>
+                            </div>
+                            <div class="px-3 sm:px-4 py-3 rounded-2xl bg-obsidian/90 border border-white/10">
+                                <div id="cd-secs" class="font-display text-2xl sm:text-3xl font-extrabold text-ttCyan">00</div>
+                                <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Sec</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+
+            const targetTime = new Date(ev.date).getTime();
+            const updateTimer = () => {
+                const diff = targetTime - Date.now();
+                if (diff <= 0) {
+                    ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el) el.textContent = '00';
+                    });
+                    clearInterval(countdownInterval);
+                    return;
+                }
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const m = Math.floor((diff / 1000 / 60) % 60);
+                const s = Math.floor((diff / 1000) % 60);
+                document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+            };
+            updateTimer();
+            countdownInterval = setInterval(updateTimer, 1000);
+        }
+
+        // ----------------------------------------------------------
+        // 5. PLANNING (PAGE PLANNING + LISTE ADMIN)
+        // ----------------------------------------------------------
+        function renderPlanning() {
+            const container = document.getElementById('planning-content');
+            const adminList = document.getElementById('admin-planning-list');
+
+            if (!appState.planningItems || appState.planningItems.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-panel rounded-3xl p-12 text-center border border-white/[0.07]">
+                        <div class="w-14 h-14 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mx-auto mb-4 text-slate-400">
+                            <i data-lucide="calendar-off" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-1.5">Aucune sortie programmée pour le moment</h3>
+                        <p class="text-sm text-slate-400 max-w-md mx-auto">
+                            Le planning est actuellement vierge. Reviens très vite pour découvrir les prochains rendez-vous YouTube et TikTok !
+                        </p>
+                    </div>
+                `;
+                if (adminList) {
+                    adminList.innerHTML = `<p class="text-xs text-slate-500 italic">Aucune sortie ajoutée pour l'instant.</p>`;
+                }
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${appState.planningItems.map(item => {
+                        const isYT = item.platform === 'YouTube';
+                        return `
+                            <div class="glass-panel glass-card-interactive rounded-2xl p-5 flex items-center justify-between gap-4">
+                                <div class="space-y-1.5">
+                                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isYT ? 'bg-[#FF0000]/15 text-[#FF0000]' : 'bg-ttCyan/15 text-ttCyan'}">
+                                        <span>${escapeHTML(item.platform)}</span>
+                                        <span>•</span>
+                                        <span>${escapeHTML(item.day)}</span>
+                                    </div>
+                                    <h3 class="font-display text-lg font-bold text-white">${escapeHTML(item.title)}</h3>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            if (adminList) {
+                adminList.innerHTML = appState.planningItems.map((item, idx) => `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-obsidian/80 border border-white/10 text-xs">
+                        <div>
+                            <span class="font-bold text-white">${escapeHTML(item.title)}</span>
+                            <span class="text-slate-400 ml-2">(${escapeHTML(item.day)} • ${escapeHTML(item.platform)})</span>
+                        </div>
+                        <button type="button" onclick="deletePlanningItem(${idx})" class="p-1.5 rounded-lg text-red-400 hover:bg-red-500/15 transition-colors" title="Supprimer">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function deletePlanningItem(index) {
+            appState.planningItems.splice(index, 1);
+            saveState();
+            renderPlanning();
+            showToast('Sortie supprimée du planning', 'info');
+        }
+
+        // ----------------------------------------------------------
+        // 6. BOÎTE À IDÉES ANONYME
+        // ----------------------------------------------------------
+        function renderIdeas() {
+            const list = document.getElementById('ideas-list');
+            const countEl = document.getElementById('ideas-count');
+            const votedIds = JSON.parse(localStorage.getItem('julio_voted_ideas') || '[]');
+
+            countEl.textContent = appState.ideas.length;
+
+            if (appState.ideas.length === 0) {
+                list.innerHTML = `
+                    <div class="glass-panel rounded-3xl p-10 text-center border border-white/[0.07]">
+                        <div class="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                            <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-1">Aucune idée pour l'instant</h3>
+                        <p class="text-xs sm:text-sm text-slate-400">Sois le premier à proposer un concept de vidéo à gauche !</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const sorted = [...appState.ideas].sort((a, b) => b.votes - a.votes);
+            list.innerHTML = sorted.map(idea => {
+                const hasVoted = votedIds.includes(idea.id);
+                return `
+                    <div class="glass-panel rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/[0.06] text-ttCyan border border-white/10">
+                                ${escapeHTML(idea.category)}
+                            </span>
+                            <p class="text-sm text-white font-medium leading-relaxed">${escapeHTML(idea.text)}</p>
+                        </div>
+                        <button onclick="voteIdea('${idea.id}')" 
+                                class="shrink-0 px-3.5 py-2.5 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 transition-all ${hasVoted ? 'bg-ytRed/20 border-ytRed text-white' : 'bg-obsidian/80 border-white/10 text-slate-300 hover:border-ytRed/50'}">
+                            <i data-lucide="flame" class="w-4 h-4 ${hasVoted ? 'text-ytRed fill-ytRed' : 'text-slate-400'}"></i>
+                            <span>${idea.votes}</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function voteIdea(id) {
+            const votedIds = JSON.parse(localStorage.getItem('julio_voted_ideas') || '[]');
+            const idea = appState.ideas.find(i => i.id === id);
+            if (!idea) return;
+
+            const idx = votedIds.indexOf(id);
+            if (idx === -1) {
+                idea.votes += 1;
+                votedIds.push(id);
+            } else {
+                idea.votes = Math.max(0, idea.votes - 1);
+                votedIds.splice(idx, 1);
+            }
+            localStorage.setItem('julio_voted_ideas', JSON.stringify(votedIds));
+            saveState();
+            renderIdeas();
+        }
+
+        const ideaTextEl = document.getElementById('idea-text');
+        ideaTextEl.addEventListener('input', () => {
+            document.getElementById('char-count').textContent = ideaTextEl.value.length;
+        });
+
+        document.getElementById('idea-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = ideaTextEl.value.trim();
+            if (!text) return;
+            const category = document.querySelector('input[name="idea-cat"]:checked').value;
+            appState.ideas.push({
+                id: 'idea_' + Date.now(),
+                category,
+                text,
+                votes: 1
+            });
+            saveState();
+            renderIdeas();
+            ideaTextEl.value = '';
+            document.getElementById('char-count').textContent = '0';
+            showToast('Idée publiée anonymement !', 'success');
+        });
+
+        // ----------------------------------------------------------
+        // 7. MISE À JOUR DES LIENS YOUTUBE & TIKTOK + BADGES
+        // ----------------------------------------------------------
+        function extractHandle(url, fallback) {
+            try {
+                const match = url.match(/@[a-zA-Z0-9_.-]+/);
+                return match ? match[0] : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function applyLinks() {
+            const yt = appState.links.youtube || 'https://www.youtube.com/@Julio_levrai';
+            const tt = appState.links.tiktok || 'https://www.tiktok.com/@juliodu_13?lang=fr';
+
+            document.getElementById('top-yt-btn').href = yt;
+            document.getElementById('card-yt-link').href = yt;
+            document.getElementById('footer-yt-btn').href = yt;
+            document.getElementById('yt-handle-display').textContent = extractHandle(yt, '@Julio_levrai');
+
+            document.getElementById('top-tt-btn').href = tt;
+            document.getElementById('card-tt-link').href = tt;
+            document.getElementById('footer-tt-btn').href = tt;
+            document.getElementById('tt-handle-display').textContent = extractHandle(tt, '@juliodu_13');
+        }
+
+        function updateBadges() {
+            const planBadge = document.getElementById('nav-planning-badge');
+            const ideasBadge = document.getElementById('nav-ideas-badge');
+
+            if (appState.planningItems.length > 0) {
+                planBadge.textContent = appState.planningItems.length;
+                planBadge.classList.remove('hidden');
+            } else {
+                planBadge.classList.add('hidden');
+            }
+
+            if (appState.ideas.length > 0) {
+                ideasBadge.textContent = appState.ideas.length;
+                ideasBadge.classList.remove('hidden');
+            } else {
+                ideasBadge.classList.add('hidden');
+            }
+        }
+
+        // ----------------------------------------------------------
+        // 8. MODAL ESPACE CRÉATEUR (ADMIN NO-CODE)
+        // ----------------------------------------------------------
+        function openCreatorModal(tab = 'countdown') {
+            const modal = document.getElementById('creator-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('admin-yt-url').value = appState.links.youtube;
+            document.getElementById('admin-tt-url').value = appState.links.tiktok;
+            if (appState.countdownEvent) {
+                document.getElementById('admin-cd-title').value = appState.countdownEvent.title;
+                document.getElementById('admin-cd-platform').value = appState.countdownEvent.platform;
+                document.getElementById('admin-cd-date').value = appState.countdownEvent.date;
+            }
+            switchAdminTab(tab);
+        }
+
+        function closeCreatorModal() {
+            const modal = document.getElementById('creator-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`admin-panel-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                if (btn.dataset.adminTab === tabName) {
+                    btn.className = 'admin-tab-btn px-4 py-2 rounded-t-xl text-xs font-bold bg-white/10 text-white border-b-2 border-ytRed';
+                } else {
+                    btn.className = 'admin-tab-btn px-4 py-2 rounded-t-xl text-xs font-bold text-slate-400 hover:text-white';
+                }
+            });
+        }
+
+        document.getElementById('admin-countdown-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            appState.countdownEvent = {
+                title: document.getElementById('admin-cd-title').value.trim(),
+                platform: document.getElementById('admin-cd-platform').value,
+                date: document.getElementById('admin-cd-date').value
+            };
+            saveState();
+            renderCountdown();
+            closeCreatorModal();
+            showToast('Compte à rebours activé !', 'success');
+        });
+
+        function clearCountdownEvent() {
+            appState.countdownEvent = null;
+            saveState();
+            renderCountdown();
+            closeCreatorModal();
+            showToast('Compte à rebours remis à zéro', 'info');
+        }
+
+        document.getElementById('admin-planning-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            appState.planningItems.push({
+                day: document.getElementById('admin-plan-day').value.trim(),
+                platform: document.getElementById('admin-plan-platform').value,
+                title: document.getElementById('admin-plan-title').value.trim()
+            });
+            saveState();
+            renderPlanning();
+            e.target.reset();
+            showToast('Sortie ajoutée au planning !', 'success');
+        });
+
+        document.getElementById('admin-links-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            appState.links.youtube = document.getElementById('admin-yt-url').value.trim();
+            appState.links.tiktok = document.getElementById('admin-tt-url').value.trim();
+            saveState();
+            applyLinks();
+            closeCreatorModal();
+            showToast('Liens YouTube et TikTok mis à jour !', 'success');
+        });
+
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        // Initialisation globale au chargement
+        applyLinks();
+        renderCountdown();
+        renderPlanning();
+        renderIdeas();
+        updateBadges();
+    </script>
+</body>
+</html>
